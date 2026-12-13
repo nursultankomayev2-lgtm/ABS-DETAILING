@@ -4,97 +4,282 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ABS DETAILING | Актау</title>
+
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#090909;color:white;font-family:Arial,sans-serif}
-header{padding:25px 8%;display:flex;justify-content:space-between;align-items:center;background:#111}
-.logo{font-size:27px;font-weight:bold}
-span{color:#ff6a00}
-nav a{color:white;text-decoration:none;margin-left:20px}
-.hero{padding:110px 8%;background:linear-gradient(90deg,#080808,#251306);min-height:450px}
-.hero h1{font-size:50px;margin-bottom:20px}
-.hero p{color:#bbb;margin-bottom:30px;font-size:18px}
-.btn,button{background:#ff6a00;color:white;padding:15px 25px;border:0;border-radius:5px;text-decoration:none;font-weight:bold;cursor:pointer}
-section{padding:65px 8%}
-h2{font-size:32px;margin-bottom:30px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
-.card{background:#181818;padding:28px;border:1px solid #333;border-radius:10px}
-.card h3{color:#ff6a00;margin-bottom:15px}
-.card p{color:#bbb;line-height:1.6}
-.price{color:#ff6a00;font-size:25px;font-weight:bold;margin-top:20px}
-.booking{background:#111}
-form{max-width:500px}
-input,select{width:100%;padding:15px;margin-bottom:15px;background:#222;color:white;border:1px solid #444;border-radius:5px}
-button{width:100%;font-size:16px}
-footer{text-align:center;padding:30px;color:#888}
-@media(max-width:600px){header{flex-direction:column;gap:20px}.hero h1{font-size:36px}nav a{margin:5px}}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080808;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    height: 75px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 7%;
+    background: #101010;
+    border-bottom: 1px solid #292929;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #ff6900;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+}
+
+.hero {
+    position: relative;
+    min-height: 650px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    background: #111;
+}
+
+.hero img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    inset: 0;
+    opacity: 0.65;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        rgba(0,0,0,0.25),
+        rgba(0,0,0,0.75)
+    );
+}
+
+#snow {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.content {
+    position: relative;
+    z-index: 2;
+    padding: 30px 15px;
+}
+
+.content h1 {
+    font-size: clamp(38px, 8vw, 75px);
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.content h1 span {
+    color: #ff6900;
+}
+
+.content p {
+    margin-top: 20px;
+    font-size: 20px;
+    letter-spacing: 2px;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 35px;
+    padding: 17px 35px;
+    background: #ff6900;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+}
+
+.services {
+    padding: 65px 7%;
+    text-align: center;
+}
+
+.services h2 {
+    font-size: 35px;
+    margin-bottom: 35px;
+}
+
+.services h2 span {
+    color: #ff6900;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: #151515;
+    padding: 35px 20px;
+    border: 1px solid #292929;
+    border-radius: 10px;
+}
+
+.card h3 {
+    color: #ff6900;
+    margin-bottom: 15px;
+}
+
+footer {
+    padding: 25px;
+    text-align: center;
+    background: #101010;
+    color: #888;
+}
+
+@media(max-width: 600px) {
+    .hero {
+        min-height: 550px;
+    }
+
+    .content p {
+        font-size: 15px;
+    }
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<div class="logo">ABS <span>DETAILING</span></div>
-<nav>
-<a href="#services">Услуги</a>
-<a href="#prices">Цены</a>
-<a href="#booking">Запись</a>
-</nav>
+    <div class="logo">ABS <span>DETAILING</span></div>
+    <a href="#services">Услуги</a>
 </header>
 
-<div class="hero">
-<h1>ВАШ АВТОМОБИЛЬ.<br><span>НАШЕ МАСТЕРСТВО.</span></h1>
-<p>Профессиональный детейлинг в городе Актау.</p>
-<a class="btn" href="#booking">ЗАПИСАТЬСЯ</a>
-</div>
+<section class="hero">
 
-<section id="services">
-<h2>НАШИ <span>УСЛУГИ</span></h2>
-<div class="cards">
-<div class="card"><h3>Полировка кузова</h3><p>Восстановление блеска и устранение мелких царапин.</p></div>
-<div class="card"><h3>Керамика</h3><p>Защитное покрытие и глубокий блеск автомобиля.</p></div>
-<div class="card"><h3>Химчистка</h3><p>Глубокая очистка салона автомобиля.</p></div>
-<div class="card"><h3>Детейлинг-мойка</h3><p>Бережная двухфазная мойка кузова и дисков.</p></div>
-</div>
+    <img src="hero.png" alt="Чёрная Toyota Camry 80">
+
+    <div class="overlay"></div>
+
+    <canvas id="snow"></canvas>
+
+    <div class="content">
+        <h1>ABS <span>DETAILING</span></h1>
+        <p>ПОДАРИ АВТОМОБИЛЮ НОВЫЙ БЛЕСК</p>
+        <a class="btn" href="#services">НАШИ УСЛУГИ</a>
+    </div>
+
 </section>
 
-<section id="prices">
-<h2>НАШИ <span>ЦЕНЫ</span></h2>
-<div class="cards">
-<div class="card"><h3>COMBO 1</h3><p>Снятие колёс, мойка арок, двигателя и кузова.</p><div class="price">35 000 ₸</div></div>
-<div class="card"><h3>COMBO 2</h3><p>Всё из Combo 1 + одноступенчатая полировка.</p><div class="price">50 000 ₸</div></div>
-<div class="card"><h3>3-ЭТАПНАЯ ПОЛИРОВКА</h3><p>Профессиональное восстановление блеска.</p><div class="price">49 990 ₸</div></div>
-</div>
-</section>
+<section class="services" id="services">
+    <h2>НАШИ <span>УСЛУГИ</span></h2>
 
-<section class="booking" id="booking">
-<h2>ОНЛАЙН <span>ЗАПИСЬ</span></h2>
-<form id="bookingForm">
-<input type="text" placeholder="Ваше имя" required>
-<input type="tel" placeholder="Номер телефона" required>
-<input type="text" placeholder="Марка автомобиля" required>
-<select required>
-<option value="">Выберите услугу</option>
-<option>Полировка</option>
-<option>Керамика</option>
-<option>Химчистка</option>
-<option>COMBO 1</option>
-<option>COMBO 2</option>
-</select>
-<button type="submit">ОТПРАВИТЬ ЗАЯВКУ</button>
-</form>
+    <div class="cards">
+
+        <div class="card">
+            <h3>Полировка</h3>
+            <p>Возвращаем кузову блеск и глубину цвета.</p>
+        </div>
+
+        <div class="card">
+            <h3>Керамика</h3>
+            <p>Защита кузова и насыщенный блеск.</p>
+        </div>
+
+        <div class="card">
+            <h3>Химчистка</h3>
+            <p>Глубокая очистка салона автомобиля.</p>
+        </div>
+
+        <div class="card">
+            <h3>Детейлинг-мойка</h3>
+            <p>Бережный уход за автомобилем.</p>
+        </div>
+
+    </div>
 </section>
 
 <footer>
-<div class="logo">ABS <span>DETAILING</span></div>
-<p>Актау | Ежедневно 10:00–21:00</p>
-<p>© 2026 ABS DETAILING</p>
+    ABS DETAILING © 2026 | Актау
 </footer>
 
 <script>
-document.getElementById("bookingForm").addEventListener("submit",function(e){
-e.preventDefault();
-alert("Спасибо! Форма заполнена. Подключение реальной отправки заявок сделаем следующим шагом.");
-this.reset();
+const canvas = document.getElementById("snow");
+const ctx = canvas.getContext("2d");
+
+let flakes = [];
+
+function resizeCanvas() {
+    canvas.width = canvas.offsetWidth;
+    canvas.height = canvas.offsetHeight;
+}
+
+function createSnow() {
+    flakes = [];
+
+    for (let i = 0; i < 120; i++) {
+        flakes.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            radius: Math.random() * 3 + 1,
+            speed: Math.random() * 2 + 0.7,
+            wind: Math.random() * 0.8 - 0.4
+        });
+    }
+}
+
+function drawSnow() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = "white";
+
+    flakes.forEach(flake => {
+        ctx.beginPath();
+        ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+        ctx.fill();
+
+        flake.y += flake.speed;
+        flake.x += flake.wind;
+
+        if (flake.y > canvas.height) {
+            flake.y = -5;
+            flake.x = Math.random() * canvas.width;
+        }
+
+        if (flake.x > canvas.width) flake.x = 0;
+        if (flake.x < 0) flake.x = canvas.width;
+    });
+
+    requestAnimationFrame(drawSnow);
+}
+
+resizeCanvas();
+createSnow();
+drawSnow();
+
+window.addEventListener("resize", () => {
+    resizeCanvas();
+    createSnow();
 });
 </script>
+
 </body>
 </html>
