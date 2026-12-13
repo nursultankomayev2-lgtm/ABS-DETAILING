@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ABS DETAILING | Актау</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#090909;color:white;font-family:Arial,sans-serif}
+header{padding:25px 8%;display:flex;justify-content:space-between;align-items:center;background:#111}
+.logo{font-size:27px;font-weight:bold}
+span{color:#ff6a00}
+nav a{color:white;text-decoration:none;margin-left:20px}
+.hero{padding:110px 8%;background:linear-gradient(90deg,#080808,#251306);min-height:450px}
+.hero h1{font-size:50px;margin-bottom:20px}
+.hero p{color:#bbb;margin-bottom:30px;font-size:18px}
+.btn,button{background:#ff6a00;color:white;padding:15px 25px;border:0;border-radius:5px;text-decoration:none;font-weight:bold;cursor:pointer}
+section{padding:65px 8%}
+h2{font-size:32px;margin-bottom:30px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{background:#181818;padding:28px;border:1px solid #333;border-radius:10px}
+.card h3{color:#ff6a00;margin-bottom:15px}
+.card p{color:#bbb;line-height:1.6}
+.price{color:#ff6a00;font-size:25px;font-weight:bold;margin-top:20px}
+.booking{background:#111}
+form{max-width:500px}
+input,select{width:100%;padding:15px;margin-bottom:15px;background:#222;color:white;border:1px solid #444;border-radius:5px}
+button{width:100%;font-size:16px}
+footer{text-align:center;padding:30px;color:#888}
+@media(max-width:600px){header{flex-direction:column;gap:20px}.hero h1{font-size:36px}nav a{margin:5px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">ABS <span>DETAILING</span></div>
+<nav>
+<a href="#services">Услуги</a>
+<a href="#prices">Цены</a>
+<a href="#booking">Запись</a>
+</nav>
+</header>
+
+<div class="hero">
+<h1>ВАШ АВТОМОБИЛЬ.<br><span>НАШЕ МАСТЕРСТВО.</span></h1>
+<p>Профессиональный детейлинг в городе Актау.</p>
+<a class="btn" href="#booking">ЗАПИСАТЬСЯ</a>
+</div>
+
+<section id="services">
+<h2>НАШИ <span>УСЛУГИ</span></h2>
+<div class="cards">
+<div class="card"><h3>Полировка кузова</h3><p>Восстановление блеска и устранение мелких царапин.</p></div>
+<div class="card"><h3>Керамика</h3><p>Защитное покрытие и глубокий блеск автомобиля.</p></div>
+<div class="card"><h3>Химчистка</h3><p>Глубокая очистка салона автомобиля.</p></div>
+<div class="card"><h3>Детейлинг-мойка</h3><p>Бережная двухфазная мойка кузова и дисков.</p></div>
+</div>
+</section>
+
+<section id="prices">
+<h2>НАШИ <span>ЦЕНЫ</span></h2>
+<div class="cards">
+<div class="card"><h3>COMBO 1</h3><p>Снятие колёс, мойка арок, двигателя и кузова.</p><div class="price">35 000 ₸</div></div>
+<div class="card"><h3>COMBO 2</h3><p>Всё из Combo 1 + одноступенчатая полировка.</p><div class="price">50 000 ₸</div></div>
+<div class="card"><h3>3-ЭТАПНАЯ ПОЛИРОВКА</h3><p>Профессиональное восстановление блеска.</p><div class="price">49 990 ₸</div></div>
+</div>
+</section>
+
+<section class="booking" id="booking">
+<h2>ОНЛАЙН <span>ЗАПИСЬ</span></h2>
+<form id="bookingForm">
+<input type="text" placeholder="Ваше имя" required>
+<input type="tel" placeholder="Номер телефона" required>
+<input type="text" placeholder="Марка автомобиля" required>
+<select required>
+<option value="">Выберите услугу</option>
+<option>Полировка</option>
+<option>Керамика</option>
+<option>Химчистка</option>
+<option>COMBO 1</option>
+<option>COMBO 2</option>
+</select>
+<button type="submit">ОТПРАВИТЬ ЗАЯВКУ</button>
+</form>
+</section>
+
+<footer>
+<div class="logo">ABS <span>DETAILING</span></div>
+<p>Актау | Ежедневно 10:00–21:00</p>
+<p>© 2026 ABS DETAILING</p>
+</footer>
+
+<script>
+document.getElementById("bookingForm").addEventListener("submit",function(e){
+e.preventDefault();
+alert("Спасибо! Форма заполнена. Подключение реальной отправки заявок сделаем следующим шагом.");
+this.reset();
+});
+</script>
+</body>
+</html>
