@@ -2,309 +2,357 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ABS DETAILING | Premium Auto Care</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ABS DETAILING — Premium Automotive Care</title>
 <style>
 :root{
---bg:#090a0c;--panel:#131519;--panel2:#1b1e23;
---gold:#c6a76b;--white:#f4f2ed;--muted:#92949a;
---line:#292c32;
+--bg:#08090b;--surface:#121418;--surface2:#1b1e23;
+--gold:#c9aa70;--white:#f6f4ef;--muted:#96989e;
+--line:#292c32;--green:#80bd94;
 }
 *{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--white);font-family:Arial,sans-serif}
 button,input,select{font:inherit}
 button{cursor:pointer}
-header{height:76px;border-bottom:1px solid var(--line);display:flex;
-align-items:center;justify-content:space-between;padding:0 7%;
-position:sticky;top:0;background:#090a0cf2;z-index:10}
-.logo{font-size:21px;letter-spacing:3px;font-weight:bold}
+a{color:inherit;text-decoration:none}
+header{
+height:75px;display:flex;align-items:center;justify-content:space-between;
+padding:0 7%;border-bottom:1px solid var(--line);
+background:#08090bf5;position:sticky;top:0;z-index:20;
+}
+.logo{font-size:22px;font-weight:bold;letter-spacing:3px}
 .logo span{color:var(--gold)}
-nav{display:flex;gap:25px}
-nav a{color:#ccc;text-decoration:none;font-size:13px}
+nav{display:flex;gap:25px;font-size:13px;color:#ccc}
 nav a:hover{color:var(--gold)}
-.btn{background:var(--gold);color:#101010;border:0;padding:13px 22px;
-font-weight:bold;border-radius:3px}
-.btn:hover{background:#e0c28a}
-.btn-outline{background:transparent;color:var(--gold);
-border:1px solid var(--gold);padding:12px 20px;border-radius:3px}
-.hero{min-height:590px;display:flex;align-items:center;padding:70px 9%;
-background:linear-gradient(90deg,#090a0c 8%,#090a0cdd 48%,#090a0c44),
-url('hero.png') center/cover}
-.hero-content{max-width:600px}
-.eyebrow{color:var(--gold);letter-spacing:4px;font-size:12px;margin-bottom:22px}
-h1{font-size:clamp(42px,7vw,76px);line-height:1.05;margin-bottom:24px}
-h1 span{color:var(--gold)}
-.hero p{color:#bbb;line-height:1.8;max-width:460px;margin-bottom:30px}
-section{padding:85px 8%}
-.section-title{text-align:center;font-size:34px;margin-bottom:12px}
-.section-sub{text-align:center;color:var(--muted);margin-bottom:42px}
-.services,.prices,.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.card{background:var(--panel);border:1px solid var(--line);padding:27px;border-radius:5px}
-.card .number{color:var(--gold);font-size:13px;letter-spacing:2px}
-.card h3{margin:17px 0 12px;font-size:19px}
-.card p{color:var(--muted);font-size:14px;line-height:1.7}
-.price{font-size:27px;color:var(--gold);margin:18px 0}
+.btn{background:var(--gold);color:#090909;border:0;padding:14px 23px;font-weight:bold;border-radius:3px}
+.btn:hover{background:#e4c58b}
+.outline{background:transparent;color:var(--gold);border:1px solid var(--gold);padding:13px 20px;border-radius:3px}
+.hero{
+min-height:650px;display:flex;align-items:center;padding:80px 9%;
+background:linear-gradient(90deg,#08090b 5%,#08090bdc 45%,#08090b55),
+url('hero.png') center/cover;
+position:relative;overflow:hidden;
+}
+.hero-content{max-width:650px;animation:rise 1s ease}
+.eyebrow{color:var(--gold);letter-spacing:4px;font-size:11px;margin-bottom:22px}
+h1{font-size:clamp(43px,7vw,83px);line-height:1.03;margin-bottom:25px;letter-spacing:-2px}
+h1 span,.gold{color:var(--gold)}
+.hero p{color:#c2c2c2;line-height:1.9;max-width:470px;margin-bottom:30px}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap}
+.hero-note{margin-top:55px;color:#aaa;font-size:12px;letter-spacing:2px}
+section{padding:90px 8%}
+.section-head{text-align:center;margin-bottom:45px}
+.section-head h2{font-size:clamp(28px,4vw,43px);margin-bottom:13px}
+.section-head p{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);padding:27px;border-radius:5px;transition:.3s}
+.card:hover{transform:translateY(-5px);border-color:var(--gold)}
+.num{color:var(--gold);letter-spacing:3px;font-size:12px}
+.card h3{margin:18px 0 12px;font-size:20px}
+.card p{color:var(--muted);font-size:14px;line-height:1.8}
+.price{font-size:28px;color:var(--gold);margin:20px 0}
 .price small{font-size:12px;color:var(--muted)}
-.about{background:#111317}
-.about-inner{max-width:850px;margin:auto;text-align:center}
-.about p{color:#aaa;line-height:1.9;margin-top:20px}
-footer{border-top:1px solid var(--line);padding:30px 8%;
-color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-.screen{display:none;min-height:85vh;padding:55px 6%}
-.screen.active{display:block}
-.auth-wrap{max-width:430px;margin:35px auto;background:var(--panel);
-border:1px solid var(--line);padding:35px;border-radius:7px}
-.auth-wrap h2{text-align:center;margin-bottom:10px}
-.auth-wrap>p{text-align:center;color:var(--muted);font-size:13px;margin-bottom:28px}
+.dark-section{background:#101216}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.gallery figure{height:250px;position:relative;overflow:hidden;background:#1b1e23;border-radius:4px}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.gallery figure:hover img{transform:scale(1.07)}
+.gallery figcaption{position:absolute;bottom:0;left:0;right:0;padding:20px;background:linear-gradient(transparent,#000);font-size:13px}
+.about{max-width:800px;margin:auto;text-align:center}
+.about p{color:#aaa;line-height:2;margin-top:20px}
+.cta{text-align:center;background:linear-gradient(130deg,#191710,#0a0b0d);border-top:1px solid #3b3324;border-bottom:1px solid #3b3324}
+footer{padding:35px 8%;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:12px}
+.screen{display:none;min-height:85vh;padding:50px 6%}
+.screen.active{display:block;animation:rise .4s ease}
+.auth{max-width:440px;margin:25px auto;padding:35px;background:var(--surface);border:1px solid var(--line);border-radius:6px}
+.auth h2{text-align:center;font-size:28px;margin-bottom:10px}
+.auth>p{text-align:center;color:var(--muted);font-size:13px;margin-bottom:30px}
 .field{margin-bottom:17px}
-.field label{display:block;color:#bbb;font-size:13px;margin-bottom:8px}
-.field input,.field select{width:100%;background:#090a0c;border:1px solid var(--line);
-color:white;padding:14px;border-radius:3px;outline:none}
-.field input:focus,.field select:focus{border-color:var(--gold)}
+.field label{display:block;color:#bbb;font-size:13px;margin-bottom:9px}
+.field input,.field select,.field textarea{
+width:100%;background:#090a0c;border:1px solid var(--line);
+padding:14px;color:white;border-radius:3px;outline:none;
+}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}
 .full{width:100%}
-.auth-link{text-align:center;color:var(--muted);font-size:13px;margin-top:20px}
+.auth-foot{text-align:center;color:var(--muted);font-size:13px;margin-top:20px}
 .link{color:var(--gold);cursor:pointer}
-.dashboard{max-width:1100px;margin:auto}
-.dash-head{display:flex;justify-content:space-between;align-items:center;
-flex-wrap:wrap;gap:15px;margin-bottom:35px}
-.dash-head h2{font-size:30px}
-.dash-head p{color:var(--muted);margin-top:8px}
-.stats{grid-template-columns:repeat(3,1fr);margin:25px 0}
-.stat strong{display:block;color:var(--gold);font-size:28px;margin-top:12px}
-.stat span{font-size:13px;color:var(--muted)}
-.dash-card{margin-top:20px}
-.dash-card h3{margin-bottom:20px}
-.item{display:flex;justify-content:space-between;gap:12px;
-padding:17px 0;border-bottom:1px solid var(--line);font-size:14px}
-.item span:last-child{color:var(--gold)}
-.logout{background:transparent;border:1px solid var(--line);
-color:#ccc;padding:10px 15px}
-.badge{font-size:11px;color:var(--gold);border:1px solid #66563b;
-padding:6px 9px;border-radius:20px}
-.mobile-menu{display:none}
-@media(max-width:700px){
+.dashboard{max-width:1150px;margin:auto}
+.dash-top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:35px}
+.dash-top h2{font-size:30px;margin-top:10px}
+.dash-top p{color:var(--muted);margin-top:8px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:22px}
+.stat{background:var(--surface);border:1px solid var(--line);padding:23px;border-radius:5px}
+.stat span{color:var(--muted);font-size:13px}
+.stat strong{display:block;color:var(--gold);font-size:28px;margin-top:13px}
+.panel{background:var(--surface);border:1px solid var(--line);padding:25px;margin:18px 0;border-radius:5px}
+.panel h3{margin-bottom:20px}
+.row-item{display:flex;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid var(--line);font-size:13px}
+.row-item span:last-child{color:var(--gold)}
+.pill{border:1px solid #655438;color:var(--gold);border-radius:20px;padding:5px 10px;font-size:11px}
+.small-btn{background:transparent;border:1px solid var(--line);color:#ddd;padding:9px 13px}
+.menu-toggle{display:none}
+.reveal{opacity:0;transform:translateY(20px);transition:.7s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:750px){
 header{padding:0 5%;height:65px}
 nav{display:none}
-.mobile-menu{display:block}
-.hero{min-height:540px;padding:60px 7%;background-position:60% center}
+.menu-toggle{display:block;background:none;border:1px solid var(--line);color:white;padding:9px}
+nav.open{display:flex;position:absolute;top:65px;left:0;right:0;background:#101216;padding:22px;flex-direction:column;gap:20px}
+.hero{min-height:580px;padding:65px 7%;background-position:60% center}
 section{padding:65px 6%}
-.services,.prices,.stats{grid-template-columns:1fr}
-.section-title{font-size:28px}
-.auth-wrap{padding:25px 20px}
-.item{font-size:12px}
+.grid,.gallery,.stats{grid-template-columns:1fr}
+.gallery figure{height:230px}
+.auth{padding:25px 20px}
 }
 </style>
 </head>
 <body>
 
 <header>
-<div class="logo">ABS <span>DETAILING</span></div>
-<nav>
-<a href="#home" onclick="showHome()">Главная</a>
-<a href="#services" onclick="showHome()">Услуги</a>
-<a href="#prices" onclick="showHome()">Цены</a>
-<a href="#about" onclick="showHome()">О нас</a>
+<a class="logo" href="#" onclick="home()">ABS <span>DETAILING</span></a>
+<nav id="nav">
+<a href="#services" onclick="home()">Услуги</a>
+<a href="#gallery" onclick="home()">Наши работы</a>
+<a href="#prices" onclick="home()">Цены</a>
+<a href="#about" onclick="home()">О компании</a>
 </nav>
-<div>
-<button class="btn-outline" onclick="showScreen('login')">Войти</button>
+<div style="display:flex;gap:10px">
+<button class="outline" onclick="screen('login')">Войти</button>
+<button class="menu-toggle" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
 </div>
 </header>
 
 <main id="home">
 <div class="hero">
 <div class="hero-content">
-<div class="eyebrow">PREMIUM AUTOMOTIVE CARE</div>
-<h1>Совершенство<br>в каждой <span>детали.</span></h1>
-<p>Профессиональный детейлинг автомобилей.
-Возвращаем автомобилю безупречный внешний вид
-и премиальный блеск.</p>
-<button class="btn" onclick="showScreen('register')">ЗАПИСАТЬСЯ</button>
-<button class="btn-outline" onclick="showScreen('login')">МОЙ АККАУНТ</button>
+<div class="eyebrow">AKTAU · PREMIUM AUTOMOTIVE CARE</div>
+<h1>Искусство<br>совершенства<br><span>в деталях.</span></h1>
+<p>Профессиональный детейлинг, восстановление блеска и защита вашего автомобиля. Каждый миллиметр имеет значение.</p>
+<div class="hero-buttons">
+<button class="btn" onclick="screen('register')">ЗАПИСАТЬСЯ</button>
+<button class="outline" onclick="document.getElementById('services').scrollIntoView()">НАШИ УСЛУГИ</button>
+</div>
+<div class="hero-note">PRECISION · QUALITY · PERFECTION</div>
 </div>
 </div>
 
 <section id="services">
-<h2 class="section-title">Наши услуги</h2>
-<p class="section-sub">Профессиональный уход за вашим автомобилем</p>
-<div class="services">
-<div class="card"><div class="number">01 / EXTERIOR</div><h3>Полировка кузова</h3><p>Восстановление блеска, устранение мелких царапин и дефектов лакокрасочного покрытия.</p></div>
-<div class="card"><div class="number">02 / PROTECTION</div><h3>Керамика</h3><p>Защитное покрытие кузова, глубокий блеск и гидрофобный эффект.</p></div>
-<div class="card"><div class="number">03 / INTERIOR</div><h3>Химчистка салона</h3><p>Глубокая очистка сидений, ковров, пластика и других элементов салона.</p></div>
-<div class="card"><div class="number">04 / DETAIL WASH</div><h3>Детейлинг-мойка</h3><p>Бережная двухфазная мойка с вниманием к каждой детали.</p></div>
-<div class="card"><div class="number">05 / ENGINE</div><h3>Мойка двигателя</h3><p>Аккуратная очистка подкапотного пространства.</p></div>
-<div class="card"><div class="number">06 / FULL CARE</div><h3>Комплексный уход</h3><p>Комплекс услуг для полного восстановления внешнего вида автомобиля.</p></div>
+<div class="section-head"><div class="eyebrow">WHAT WE DO</div><h2>Наши услуги</h2><p>Профессиональный уход на каждом этапе</p></div>
+<div class="grid">
+<div class="card reveal"><div class="num">01 / EXTERIOR</div><h3>Полировка кузова</h3><p>Восстановление глубины цвета, блеска и устранение дефектов лакокрасочного покрытия.</p></div>
+<div class="card reveal"><div class="num">02 / PROTECTION</div><h3>Керамическое покрытие</h3><p>Защита кузова, гидрофобный эффект и глубокий премиальный блеск.</p></div>
+<div class="card reveal"><div class="num">03 / INTERIOR</div><h3>Химчистка салона</h3><p>Глубокая очистка сидений, ковров, пластика и труднодоступных мест.</p></div>
+<div class="card reveal"><div class="num">04 / DETAIL WASH</div><h3>Детейлинг-мойка</h3><p>Бережная двухфазная мойка с профессиональной автохимией.</p></div>
+<div class="card reveal"><div class="num">05 / ENGINE</div><h3>Мойка двигателя</h3><p>Аккуратная очистка подкапотного пространства.</p></div>
+<div class="card reveal"><div class="num">06 / FULL CARE</div><h3>Комплексный уход</h3><p>Индивидуальный подбор процедур для идеального состояния автомобиля.</p></div>
 </div>
 </section>
 
-<section id="prices" class="about">
-<h2 class="section-title">Наши комплексы</h2>
-<p class="section-sub">Выберите подходящий уход</p>
-<div class="prices">
-<div class="card"><div class="number">PACKAGE 01</div><h3>COMBO 1</h3><p>Снятие 4 колёс, мойка арок и подкрылков, мойка двигателя и двухфазная мойка кузова.</p><div class="price">35 000 ₸</div><button class="btn" onclick="showScreen('register')">Выбрать</button></div>
-<div class="card"><div class="number">PACKAGE 02</div><h3>COMBO 2</h3><p>Все услуги Combo 1 плюс одноступенчатая полировка кузова.</p><div class="price">50 000 ₸</div><button class="btn" onclick="showScreen('register')">Выбрать</button></div>
-<div class="card"><div class="number">PACKAGE 03</div><h3>INDIVIDUAL</h3><p>Индивидуальный подбор услуг и профессионального ухода под ваш автомобиль.</p><div class="price">По запросу</div><button class="btn" onclick="showScreen('register')">Выбрать</button></div>
+<section id="gallery" class="dark-section">
+<div class="section-head"><div class="eyebrow">OUR PORTFOLIO</div><h2>Наши работы</h2><p>Эстетика, качество и внимание к каждой детали</p></div>
+<div class="gallery">
+<figure><img src="hero.png" alt="Автомобиль после детейлинга"><figcaption>Premium detailing</figcaption></figure>
+<figure><img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=900" alt="Автомобиль"><figcaption>Exterior care</figcaption></figure>
+<figure><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=900" alt="Porsche"><figcaption>Perfect finish</figcaption></figure>
 </div>
 </section>
 
-<section id="about">
-<div class="about-inner">
-<div class="eyebrow">ABOUT ABS DETAILING</div>
-<h2 class="section-title">Больше, чем просто уход</h2>
-<p>ABS DETAILING — пространство профессионального ухода за автомобилями. Наша цель — качество, точность и внимание к каждой детали.</p>
+<section id="prices">
+<div class="section-head"><div class="eyebrow">OUR PACKAGES</div><h2>Комплексы и цены</h2><p>Профессиональный уход для вашего автомобиля</p></div>
+<div class="grid">
+<div class="card"><div class="num">PACKAGE 01</div><h3>COMBO 1</h3><p>Снятие четырёх колёс, мойка арок и подкрылков, мойка двигателя, двухфазная мойка кузова.</p><div class="price">35 000 ₸</div><button class="btn" onclick="book('COMBO 1')">Выбрать</button></div>
+<div class="card"><div class="num">PACKAGE 02</div><h3>COMBO 2</h3><p>Всё из Combo 1 плюс одноступенчатая полировка кузова.</p><div class="price">50 000 ₸</div><button class="btn" onclick="book('COMBO 2')">Выбрать</button></div>
+<div class="card"><div class="num">PACKAGE 03</div><h3>INDIVIDUAL</h3><p>Индивидуальная программа детейлинга с подбором необходимых процедур.</p><div class="price">По запросу</div><button class="btn" onclick="book('Индивидуальный уход')">Выбрать</button></div>
 </div>
+</section>
+
+<section id="about" class="dark-section">
+<div class="about"><div class="eyebrow">ABOUT ABS DETAILING</div><h2>Больше, чем просто уход</h2><p>ABS DETAILING — пространство профессионального ухода за автомобилями. Мы ценим качество, точность исполнения и доверие каждого клиента. Наша философия — безупречный результат в каждой детали.</p></div>
+</section>
+
+<section class="cta">
+<div class="eyebrow">YOUR CAR DESERVES THE BEST</div>
+<h2 style="font-size:35px;margin-bottom:18px">Подарите автомобилю новый блеск</h2>
+<button class="btn" onclick="screen('register')">СТАТЬ КЛИЕНТОМ</button>
 </section>
 </main>
 
-<!-- REGISTRATION -->
+<!-- REGISTER -->
 <div class="screen" id="register">
-<div class="auth-wrap">
-<h2>Создать аккаунт</h2>
-<p>Добро пожаловать в ABS DETAILING</p>
-<form onsubmit="registerUser(event)">
-<div class="field"><label>Ваше имя</label><input id="regName" required placeholder="Введите имя"></div>
-<div class="field"><label>Телефон</label><input id="regPhone" required type="tel" placeholder="+7 777 000 00 00"></div>
-<div class="field"><label>Электронная почта</label><input id="regEmail" required type="email" placeholder="name@mail.com"></div>
-<div class="field"><label>Пароль</label><input id="regPassword" required type="password" minlength="6" placeholder="Минимум 6 символов"></div>
-<div class="field"><label>Тип аккаунта</label>
-<select id="regRole"><option value="client">Клиент</option><option value="employee">Сотрудник (демо)</option></select></div>
-<button class="btn full">ЗАРЕГИСТРИРОВАТЬСЯ</button>
+<div class="auth">
+<h2>Создать аккаунт</h2><p>Добро пожаловать в ABS DETAILING</p>
+<form onsubmit="register(event)">
+<div class="field"><label>Имя</label><input id="rname" required placeholder="Ваше имя"></div>
+<div class="field"><label>Телефон</label><input id="rphone" required placeholder="+7 777 000 00 00"></div>
+<div class="field"><label>Email</label><input id="remail" type="email" required placeholder="name@mail.com"></div>
+<div class="field"><label>Пароль</label><input id="rpass" type="password" minlength="6" required placeholder="Минимум 6 символов"></div>
+<div class="field"><label>Тип аккаунта</label><select id="rrole"><option value="client">Клиент</option><option value="employee">Сотрудник — демо</option></select></div>
+<button class="btn full">СОЗДАТЬ АККАУНТ</button>
 </form>
-<div class="auth-link">Уже есть аккаунт? <span class="link" onclick="showScreen('login')">Войти</span></div>
-<div class="auth-link"><span class="link" onclick="showHome()">← На главную</span></div>
+<div class="auth-foot">Уже есть аккаунт? <span class="link" onclick="screen('login')">Войти</span></div>
+<div class="auth-foot"><span class="link" onclick="home()">← На главную</span></div>
 </div>
 </div>
 
 <!-- LOGIN -->
 <div class="screen" id="login">
-<div class="auth-wrap">
-<h2>С возвращением</h2>
-<p>Войдите в свой аккаунт ABS DETAILING</p>
-<form onsubmit="loginUser(event)">
-<div class="field"><label>Электронная почта</label><input id="loginEmail" type="email" required placeholder="name@mail.com"></div>
-<div class="field"><label>Пароль</label><input id="loginPassword" type="password" required placeholder="Ваш пароль"></div>
+<div class="auth">
+<h2>Добро пожаловать</h2><p>Войдите в личный кабинет</p>
+<form onsubmit="login(event)">
+<div class="field"><label>Email</label><input id="lemail" type="email" required></div>
+<div class="field"><label>Пароль</label><input id="lpass" type="password" required></div>
 <button class="btn full">ВОЙТИ</button>
 </form>
-<div class="auth-link">Нет аккаунта? <span class="link" onclick="showScreen('register')">Регистрация</span></div>
-<div class="auth-link"><span class="link" onclick="showHome()">← На главную</span></div>
-<div class="auth-link">Демо владелец: owner@abs.demo / abs12345</div>
+<div class="auth-foot">Нет аккаунта? <span class="link" onclick="screen('register')">Регистрация</span></div>
+<div class="auth-foot"><span class="link" onclick="home()">← На главную</span></div>
+<div class="auth-foot">Демо владелец: owner@abs.demo / abs12345</div>
 </div>
 </div>
 
 <!-- DASHBOARD -->
 <div class="screen" id="dashboard">
 <div class="dashboard">
-<div class="dash-head">
-<div><div class="eyebrow">ABS DETAILING / PERSONAL SPACE</div><h2 id="dashTitle">Личный кабинет</h2><p id="dashWelcome">Добро пожаловать</p></div>
-<button class="logout" onclick="logout()">Выйти ↗</button>
+<div class="dash-top">
+<div><div class="eyebrow">ABS DETAILING / PRIVATE OFFICE</div><h2 id="dashTitle">Личный кабинет</h2><p id="welcome"></p></div>
+<button class="small-btn" onclick="logout()">Выйти ↗</button>
 </div>
-<div class="stats" id="dashStats"></div>
-<div id="dashContent"></div>
+<div class="stats" id="stats"></div>
+<div id="dashBody"></div>
 </div>
 </div>
 
-<footer>
-<div>© 2026 ABS DETAILING. ALL RIGHTS RESERVED.</div>
-<div>PREMIUM AUTOMOTIVE CARE</div>
-</footer>
+<footer><div>© 2026 ABS DETAILING</div><div>PREMIUM AUTOMOTIVE CARE · AKTAU</div></footer>
 
 <script>
-let currentUser=null;
-let users=JSON.parse(localStorage.getItem('absUsers')||'[]');
-let orders=JSON.parse(localStorage.getItem('absOrders')||'[]');
+let current=null;
+let users=JSON.parse(localStorage.getItem('abs_users')||'[]');
+let orders=JSON.parse(localStorage.getItem('abs_orders')||'[]');
 
-function showScreen(id){
+function screen(id){
 document.getElementById('home').style.display='none';
-document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));
+document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
 document.getElementById(id).classList.add('active');
 window.scrollTo(0,0);
 }
-function showHome(){
-document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));
+function home(){
+document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
 document.getElementById('home').style.display='block';
 window.scrollTo(0,0);
 }
-function registerUser(e){
+function book(service){
+localStorage.setItem('abs_selected_service',service);
+screen('register');
+}
+function register(e){
 e.preventDefault();
-let user={
-name:document.getElementById('regName').value,
-phone:document.getElementById('regPhone').value,
-email:document.getElementById('regEmail').value.toLowerCase(),
-password:document.getElementById('regPassword').value,
-role:document.getElementById('regRole').value
+let u={
+name:document.getElementById('rname').value,
+phone:document.getElementById('rphone').value,
+email:document.getElementById('remail').value.toLowerCase(),
+password:document.getElementById('rpass').value,
+role:document.getElementById('rrole').value
 };
-if(users.some(u=>u.email===user.email)){alert('Этот email уже зарегистрирован');return}
-users.push(user);
-localStorage.setItem('absUsers',JSON.stringify(users));
-currentUser=user;
-openDashboard();
+if(users.some(x=>x.email===u.email)){alert('Этот email уже зарегистрирован');return}
+users.push(u);
+localStorage.setItem('abs_users',JSON.stringify(users));
+current=u;
+dashboard();
 }
-function loginUser(e){
+function login(e){
 e.preventDefault();
-let email=document.getElementById('loginEmail').value.toLowerCase();
-let password=document.getElementById('loginPassword').value;
+let email=document.getElementById('lemail').value.toLowerCase();
+let password=document.getElementById('lpass').value;
 if(email==='owner@abs.demo'&&password==='abs12345'){
-currentUser={name:'Владелец ABS',role:'owner',email:email};
-openDashboard();return;
+current={name:'Владелец ABS',email,role:'owner'};
+dashboard();return;
 }
-let user=users.find(u=>u.email===email&&u.password===password);
-if(!user){alert('Неверная почта или пароль');return}
-currentUser=user;
-openDashboard();
+let u=users.find(x=>x.email===email&&x.password===password);
+if(!u){alert('Неверный email или пароль');return}
+current=u;dashboard();
 }
-function openDashboard(){
-showScreen('dashboard');
-let role=currentUser.role;
-document.getElementById('dashWelcome').textContent='Здравствуйте, '+currentUser.name;
-let title=role==='owner'?'Панель владельца':role==='employee'?'Кабинет сотрудника':'Кабинет клиента';
-document.getElementById('dashTitle').textContent=title;
-let stats=document.getElementById('dashStats');
-let content=document.getElementById('dashContent');
+function dashboard(){
+screen('dashboard');
+document.getElementById('welcome').textContent='Здравствуйте, '+current.name;
+let role=current.role;
+document.getElementById('dashTitle').textContent=
+role==='owner'?'Панель владельца':role==='employee'?'Кабинет сотрудника':'Кабинет клиента';
+let stats=document.getElementById('stats');
+let body=document.getElementById('dashBody');
 if(role==='owner'){
 stats.innerHTML=`
-<div class="card stat"><span>Всего клиентов</span><strong>${users.filter(u=>u.role==='client').length}</strong></div>
-<div class="card stat"><span>Всего заказов</span><strong>${orders.length}</strong></div>
-<div class="card stat"><span>Выручка (демо)</span><strong>${orders.reduce((s,o)=>s+Number(o.amount||0),0).toLocaleString('ru-RU')} ₸</strong></div>`;
-content.innerHTML=`
-<div class="card dash-card"><h3>Управление бизнесом</h3>
-<div class="item"><span>Клиенты</span><span>${users.filter(u=>u.role==='client').length}</span></div>
-<div class="item"><span>Сотрудники</span><span>${users.filter(u=>u.role==='employee').length}</span></div>
-<div class="item"><span>Заказы</span><span>${orders.length}</span></div></div>
-<div class="card dash-card"><h3>Последние клиенты</h3>${users.map(u=>`<div class="item"><span>${safe(u.name)} (${u.role})</span><span>${safe(u.email)}</span></div>`).join('')||'Пока нет клиентов'}</div>
-<div class="card dash-card"><h3>Создать демо-заказ</h3>
-<div class="field"><label>Услуга</label><select id="newService"><option>COMBO 1</option><option>COMBO 2</option><option>Полировка</option><option>Керамика</option><option>Химчистка</option></select></div>
-<div class="field"><label>Цена ₸</label><input id="newAmount" type="number" value="35000"></div>
-<button class="btn" onclick="addOrder()">Добавить заказ</button></div>`;
+<div class="stat"><span>Клиенты</span><strong>${users.filter(x=>x.role==='client').length}</strong></div>
+<div class="stat"><span>Заказы</span><strong>${orders.length}</strong></div>
+<div class="stat"><span>Выручка</span><strong>${orders.reduce((s,o)=>s+Number(o.price),0).toLocaleString('ru-RU')} ₸</strong></div>`;
+body.innerHTML=`
+<div class="panel"><h3>Управление бизнесом</h3>
+<div class="row-item"><span>Зарегистрированные сотрудники</span><span>${users.filter(x=>x.role==='employee').length}</span></div>
+<div class="row-item"><span>Зарегистрированные клиенты</span><span>${users.filter(x=>x.role==='client').length}</span></div>
+<div class="row-item"><span>Всего заказов</span><span>${orders.length}</span></div></div>
+<div class="panel"><h3>Создать заказ</h3>
+<div class="field"><label>Услуга</label><select id="oservice"><option>COMBO 1</option><option>COMBO 2</option><option>Полировка</option><option>Керамика</option><option>Химчистка</option></select></div>
+<div class="field"><label>Цена ₸</label><input id="oprice" type="number" value="35000"></div>
+<button class="btn" onclick="addOrder()">Добавить заказ</button></div>
+<div class="panel"><h3>Клиенты и сотрудники</h3>${users.map(x=>`<div class="row-item"><span>${safe(x.name)} · ${x.role}</span><span>${safe(x.email)}</span></div>`).join('')||'Пока пусто'}</div>
+<div class="panel"><h3>Последние заказы</h3>${orderRows()}</div>`;
 }else if(role==='employee'){
 stats.innerHTML=`
-<div class="card stat"><span>Мои задания</span><strong>${orders.length}</strong></div>
-<div class="card stat"><span>Выполнено</span><strong>0</strong></div>
-<div class="card stat"><span>Заработок</span><strong>0 ₸</strong></div>`;
-content.innerHTML=`<div class="card dash-card"><h3>Мои задания</h3>${orders.map(o=>`<div class="item"><span>${safe(o.service)}</span><span>${Number(o.amount).toLocaleString('ru-RU')} ₸</span></div>`).join('')||'Новых заданий пока нет'}</div>`;
+<div class="stat"><span>Задания</span><strong>${orders.length}</strong></div>
+<div class="stat"><span>Выполнено</span><strong>0</strong></div>
+<div class="stat"><span>Заработок</span><strong>0 ₸</strong></div>`;
+body.innerHTML=`<div class="panel"><h3>Рабочие задания</h3>${orderRows()}</div>
+<div class="panel"><h3>Мой заработок</h3><p style="color:#999">История заработка появится после назначения и выполнения заказов.</p></div>`;
 }else{
+let mine=orders.filter(o=>o.email===current.email);
 stats.innerHTML=`
-<div class="card stat"><span>Мои заказы</span><strong>${orders.length}</strong></div>
-<div class="card stat"><span>Автомобиль</span><strong>—</strong></div>
-<div class="card stat"><span>Статус</span><strong>Активен</strong></div>`;
-content.innerHTML=`
-<div class="card dash-card"><h3>Мои данные</h3>
-<div class="item"><span>Имя</span><span>${safe(currentUser.name)}</span></div>
-<div class="item"><span>Телефон</span><span>${safe(currentUser.phone)}</span></div>
-<div class="item"><span>Email</span><span>${safe(currentUser.email)}</span></div></div>
-<div class="card dash-card"><h3>Мои автомобили</h3><p style="color:#999">Здесь появится список ваших автомобилей.</p></div>
-<div class="card dash-card"><h3>История заказов</h3><p style="color:#999">Пока заказов нет.</p><br><button class="btn" onclick="showHome()">Выбрать услугу</button></div>`;
+<div class="stat"><span>Мои заказы</span><strong>${mine.length}</strong></div>
+<div class="stat"><span>Автомобиль</span><strong>—</strong></div>
+<div class="stat"><span>Статус аккаунта</span><strong>Активен</strong></div>`;
+body.innerHTML=`
+<div class="panel"><h3>Мой профиль</h3>
+<div class="row-item"><span>Имя</span><span>${safe(current.name)}</span></div>
+<div class="row-item"><span>Телефон</span><span>${safe(current.phone)}</span></div>
+<div class="row-item"><span>Email</span><span>${safe(current.email)}</span></div></div>
+<div class="panel"><h3>Мои автомобили</h3>
+<p style="color:#999">Добавление автомобиля появится в следующем обновлении.</p>
+<div class="field" style="margin-top:18px"><label>Марка и модель</label><input id="carname" placeholder="Например, Toyota Camry 80"></div>
+<button class="btn" onclick="saveCar()">Сохранить автомобиль</button>
+<div id="carresult" style="margin-top:15px;color:var(--gold)"></div></div>
+<div class="panel"><h3>История заказов</h3>${mine.length?mine.map(o=>`<div class="row-item"><span>${safe(o.service)}</span><span>${Number(o.price).toLocaleString('ru-RU')} ₸</span></div>`).join(''):'<p style="color:#999">Пока заказов нет.</p>'}
+<button class="btn" style="margin-top:20px" onclick="home()">Выбрать услугу</button></div>`;
+let selected=localStorage.getItem('abs_selected_service');
+if(selected){document.getElementById('carresult').textContent='Вы выбрали: '+selected}
 }
+}
+function orderRows(){
+return orders.map(o=>`<div class="row-item"><span>${safe(o.service)} · ${safe(o.email||'Без клиента')}</span><span>${Number(o.price).toLocaleString('ru-RU')} ₸</span></div>`).join('')||'<p style="color:#999">Заказов пока нет.</p>';
 }
 function addOrder(){
-let service=document.getElementById('newService').value;
-let amount=document.getElementById('newAmount').value;
-orders.push({service,amount});
-localStorage.setItem('absOrders',JSON.stringify(orders));
-openDashboard();
+let service=document.getElementById('oservice').value;
+let price=Number(document.getElementById('oprice').value);
+if(!price||price<0){alert('Укажите цену');return}
+orders.push({service,price,email:''});
+localStorage.setItem('abs_orders',JSON.stringify(orders));
+dashboard();
 }
-function logout(){currentUser=null;showHome()}
+function saveCar(){
+let car=document.getElementById('carname').value.trim();
+if(!car){alert('Введите автомобиль');return}
+let cars=JSON.parse(localStorage.getItem('abs_cars')||'{}');
+cars[current.email]=car;
+localStorage.setItem('abs_cars',JSON.stringify(cars));
+document.getElementById('carresult').textContent='Сохранено: '+car;
+}
+function logout(){current=null;home()}
 function safe(s){
 return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
+});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 </script>
 </body>
 </html>
