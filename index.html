@@ -1,175 +1,68 @@
-/* SERVICES */
-.services-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-  margin-top: 45px;
-}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ABS DETAILING — премиальный уход за автомобилем в Актау.">
+  <title>ABS DETAILING — Premium Auto Care</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-.service-card {
-  min-height: 230px;
-  padding: 25px;
-  background: #151515;
-  border: 1px solid #292929;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  cursor: pointer;
-  transition: 0.3s ease;
-}
+<header class="header">
+  <a href="#" class="logo">ABS<span> DETAILING</span></a>
+  <nav>
+    <a href="#services">Услуги</a>
+    <a href="#about">О компании</a>
+    <a href="#contacts">Контакты</a>
+  </nav>
+  <a href="#services" class="header-btn">НАШИ УСЛУГИ</a>
+</header>
 
-.service-card:hover {
-  border-color: #ff6b00;
-  transform: translateY(-6px);
-  background: #1c1c1c;
-}
+<section class="hero">
+  <div class="hero-content">
+    <p class="eyebrow">PREMIUM AUTOMOTIVE CARE</p>
+    <h1>СОВЕРШЕНСТВО<br>В КАЖДОЙ<br><span>ДЕТАЛИ.</span></h1>
+    <p>Профессиональный уход. Безупречный результат.</p>
+    <a href="#services" class="main-btn">ПОСМОТРЕТЬ УСЛУГИ ↗</a>
+  </div>
+  <div class="hero-bottom">ABS DETAILING — YOUR CAR, OUR PASSION</div>
+</section>
 
-.service-card-top {
-  display: flex;
-  justify-content: space-between;
-}
+<section class="services-section" id="services">
+  <div class="section-heading">
+    <p class="eyebrow">ЧТО МЫ ПРЕДЛАГАЕМ</p>
+    <h2>НАШИ УСЛУГИ<span>.</span></h2>
+    <p>Выберите услугу и узнайте подробности.</p>
+  </div>
+  <div class="services-grid" id="servicesGrid"></div>
+</section>
 
-.service-number,
-.service-arrow {
-  color: #ff6b00;
-  font-size: 20px;
-}
+<section class="about-section" id="about">
+  <p class="eyebrow">ABS DETAILING</p>
+  <h2>МЫ СОЗДАЁМ<br>ИДЕАЛЬНЫЙ ВИД.</h2>
+  <p>Профессиональный подход к каждому автомобилю. Внимание к деталям, качественные материалы и результат, который заметен.</p>
+</section>
 
-.service-small {
-  color: #999;
-  font-size: 12px;
-  letter-spacing: 1px;
-}
+<section class="contact-section" id="contacts">
+  <p class="eyebrow">ABS DETAILING</p>
+  <h2>ВАШ АВТОМОБИЛЬ<br>ЗАСЛУЖИВАЕТ ЛУЧШЕГО.</h2>
+  <a href="#services" class="main-btn">ВЫБРАТЬ УСЛУГУ ↗</a>
+</section>
 
-.service-card h3 {
-  color: white;
-  font-size: 23px;
-  margin: 12px 0 20px;
-}
+<footer>
+  <a href="#" class="logo">ABS<span> DETAILING</span></a>
+  <p>© 2026 ABS DETAILING. Все права защищены.</p>
+  <p>29а 3а</p>
+</footer>
 
-.service-more {
-  color: #ff6b00;
-  font-size: 11px;
-  letter-spacing: 1px;
-}
+<div class="modal" id="serviceModal">
+  <div class="modal-content">
+    <button class="modal-close" id="closeModal">×</button>
+    <div id="serviceDetails"></div>
+  </div>
+</div>
 
-/* MODAL */
-.modal {
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.88);
-  z-index: 999;
-  display: none;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
-}
-
-.modal.active {
-  display: flex;
-}
-
-.modal-content {
-  position: relative;
-  background: #151515;
-  border: 1px solid #333;
-  width: 100%;
-  max-width: 720px;
-  max-height: 90vh;
-  overflow-y: auto;
-  padding: 45px;
-}
-
-.modal-close {
-  position: absolute;
-  right: 20px;
-  top: 15px;
-  background: none;
-  border: none;
-  color: white;
-  font-size: 35px;
-  cursor: pointer;
-}
-
-#serviceDetails h2 {
-  color: white;
-  font-size: 38px;
-  margin: 15px 0 5px;
-}
-
-#serviceDetails h2 span {
-  color: #ff6b00;
-}
-
-.modal-subtitle {
-  color: #aaa;
-  margin-bottom: 35px;
-}
-
-.detail-block {
-  border-top: 1px solid #333;
-  padding: 22px 0;
-}
-
-.detail-block h3,
-.detail-price p {
-  color: #ff6b00;
-  font-size: 12px;
-  letter-spacing: 2px;
-  margin-bottom: 15px;
-}
-
-.detail-block p,
-.detail-block li {
-  color: #ccc;
-  line-height: 1.8;
-  font-size: 14px;
-}
-
-.detail-block ul {
-  padding-left: 20px;
-}
-
-.detail-block li {
-  margin-bottom: 8px;
-}
-
-.detail-price {
-  background: #202020;
-  padding: 22px;
-  margin: 20px 0;
-}
-
-.detail-price strong {
-  color: white;
-  font-size: 19px;
-}
-
-.modal-book {
-  display: inline-block;
-  margin-top: 10px;
-  text-decoration: none;
-}
-
-body.modal-open {
-  overflow: hidden;
-}
-
-/* MOBILE */
-@media (max-width: 768px) {
-  .services-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .service-card {
-    min-height: 190px;
-  }
-
-  .modal-content {
-    padding: 35px 22px;
-  }
-
-  #serviceDetails h2 {
-    font-size: 28px;
-  }
-}
+<script src="script.js"></script>
+</body>
+</html>
