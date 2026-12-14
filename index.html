@@ -3,91 +3,72 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ABS DETAILING | Премиальный детейлинг</title>
-  <meta name="description" content="ABS DETAILING — детейлинг, полировка, керамика, химчистка и уход за автомобилями.">
+  <meta name="description" content="ABS DETAILING — профессиональный детейлинг автомобилей.">
+  <title>ABS DETAILING — Premium Auto Care</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header class="header">
   <a href="#" class="logo">ABS<span> DETAILING</span></a>
+
   <nav>
     <a href="#services">Услуги</a>
-    <a href="#about">О нас</a>
+    <a href="#about">О компании</a>
     <a href="#contacts">Контакты</a>
   </nav>
-  <a href="#booking" class="header-btn">Записаться</a>
+
+  <a href="#services" class="header-btn">НАШИ УСЛУГИ</a>
 </header>
 
-<main>
-  <section class="hero">
-    <div class="hero-content">
-      <p class="orange">PREMIUM CAR CARE</p>
-      <h1>ИСКУССТВО<br>ИДЕАЛЬНОГО<br><span>БЛЕСКА.</span></h1>
-      <p class="hero-description">
-        Профессиональный уход за автомобилем.
-        Детейлинг, полировка и защита кузова.
-      </p>
-      <a href="#services" class="main-btn">НАШИ УСЛУГИ ↗</a>
-    </div>
-    <div class="hero-overlay"></div>
-  </section>
+<section class="hero">
+  <div class="hero-content">
+    <p class="eyebrow">PREMIUM AUTOMOTIVE CARE</p>
+    <h1>СОВЕРШЕНСТВО<br>В КАЖДОЙ<br><span>ДЕТАЛИ.</span></h1>
+    <p>Профессиональный уход. Безупречный результат.</p>
+    <a href="#services" class="main-btn">ПОСМОТРЕТЬ УСЛУГИ ↗</a>
+  </div>
+  <div class="hero-bottom">ABS DETAILING — YOUR CAR, OUR PASSION</div>
+</section>
 
-  <section id="services" class="section">
-    <p class="orange">ЧТО МЫ ДЕЛАЕМ</p>
-    <h2>НАШИ УСЛУГИ</h2>
+<section class="services-section" id="services">
+  <div class="section-heading">
+    <p class="eyebrow">ЧТО МЫ ПРЕДЛАГАЕМ</p>
+    <h2>НАШИ УСЛУГИ<span>.</span></h2>
+    <p>Выберите направление, чтобы узнать подробности и стоимость.</p>
+  </div>
 
-    <div class="service-grid">
-      <article class="service-card">
-        <span>01</span>
-        <h3>Полировка кузова</h3>
-        <p>Удаление царапин, восстановление глубины цвета и блеска.</p>
-        <a href="#booking">Подробнее ↗</a>
-      </article>
+  <div class="services-grid" id="servicesGrid"></div>
+</section>
 
-      <article class="service-card">
-        <span>02</span>
-        <h3>Керамическое покрытие</h3>
-        <p>Защита лакокрасочного покрытия и гидрофобный эффект.</p>
-        <a href="#booking">Подробнее ↗</a>
-      </article>
+<section class="about-section" id="about">
+  <p class="eyebrow">ABS DETAILING</p>
+  <h2>МЫ СОЗДАЁМ<br>ИДЕАЛЬНЫЙ ВИД.</h2>
+  <p>
+    Профессиональный подход к каждому автомобилю.
+    Внимание к деталям, качественные материалы
+    и результат, который заметен.
+  </p>
+</section>
 
-      <article class="service-card">
-        <span>03</span>
-        <h3>Химчистка салона</h3>
-        <p>Глубокая очистка и восстановление чистоты интерьера.</p>
-        <a href="#booking">Подробнее ↗</a>
-      </article>
+<section class="contact-section" id="contacts">
+  <p class="eyebrow">ABS DETAILING</p>
+  <h2>ВАШ АВТОМОБИЛЬ<br>ЗАСЛУЖИВАЕТ ЛУЧШЕГО.</h2>
+  <a href="#services" class="main-btn">ВЫБРАТЬ УСЛУГУ ↗</a>
+</section>
 
-      <article class="service-card">
-        <span>04</span>
-        <h3>Детейлинг-мойка</h3>
-        <p>Бережная двухфазная мойка кузова и уход за деталями.</p>
-        <a href="#booking">Подробнее ↗</a>
-      </article>
-    </div>
-  </section>
-
-  <section id="about" class="section about">
-    <p class="orange">ABS DETAILING</p>
-    <h2>КАЧЕСТВО В КАЖДОЙ ДЕТАЛИ.</h2>
-    <p>Мы уделяем внимание каждой поверхности автомобиля.
-    Наша цель — безупречный результат.</p>
-  </section>
-
-  <section id="booking" class="section booking">
-    <p class="orange">ВАШ АВТОМОБИЛЬ ЗАСЛУЖИВАЕТ ЛУЧШЕГО</p>
-    <h2>ЗАПИШИТЕСЬ К НАМ</h2>
-    <p>Скоро здесь появится полноценная онлайн-запись.</p>
-    <a href="#contacts" class="main-btn">СВЯЗАТЬСЯ С НАМИ</a>
-  </section>
-</main>
-
-<footer id="contacts">
+<footer>
   <a href="#" class="logo">ABS<span> DETAILING</span></a>
   <p>© 2026 ABS DETAILING. Все права защищены.</p>
-  <p>Актау · 29а 3а</p>
+  <p>29а 3а</p>
 </footer>
+
+<div class="modal" id="serviceModal">
+  <div class="modal-content">
+    <button class="modal-close" id="closeModal">×</button>
+    <div id="serviceDetails"></div>
+  </div>
+</div>
 
 <script src="script.js"></script>
 </body>
