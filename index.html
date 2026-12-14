@@ -1,438 +1,94 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ABS DETAILING — Премиальный уход за автомобилем</title>
-<style>
-:root{--gold:#c9a96e;--bg:#090909;--card:#151515;--white:#f5f5f5;--muted:#aaa}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,sans-serif}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-header{height:75px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;background:#080808;border-bottom:1px solid #292929;position:sticky;top:0;z-index:5}
-.logo{font-size:23px;font-weight:900;letter-spacing:3px;color:var(--gold)}
-nav{display:flex;gap:22px;align-items:center}
-nav a{color:white;text-decoration:none;font-size:13px}
-nav a:hover{color:var(--gold)}
-.btn{border:0;background:var(--gold);color:#111;padding:14px 22px;font-weight:bold;border-radius:3px}
-.btn:hover{background:#e0c18b}
-.btn-outline{background:transparent;border:1px solid var(--gold);color:var(--gold)}
-.hero{min-height:580px;padding:100px 8%;display:flex;align-items:center;background:linear-gradient(90deg,#000 5%,#000b 48%,#0003),url('hero.png') center/cover}
-.hero-content{max-width:620px}
-.eyebrow{color:var(--gold);letter-spacing:4px;font-size:12px}
-h1{font-size:clamp(38px,6vw,68px);line-height:1.05;margin:18px 0}
-.hero p{color:#ccc;line-height:1.8;max-width:480px}
-section{padding:75px 8%}
-.section-title{text-align:center;margin-bottom:40px}
-.section-title h2{font-size:34px;margin:0 0 12px}
-.section-title p{color:var(--muted)}
-.gold{color:var(--gold)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.card{background:var(--card);padding:26px;border:1px solid #292929;border-radius:5px}
-.card h3{margin-top:0}
-.card p{color:var(--muted);line-height:1.6}
-.price{font-size:22px;color:var(--gold);font-weight:bold;margin:20px 0}
-.card .btn{width:100%}
-.about{background:#111}
-.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.gallery img{width:100%;height:220px;object-fit:cover;border-radius:4px}
-footer{text-align:center;padding:35px;color:#888;border-top:1px solid #292929}
-.screen{display:none;min-height:80vh;padding:55px 6%}
-.panel{max-width:620px;margin:0 auto;background:var(--card);padding:30px;border:1px solid #333;border-radius:6px}
-.panel h2{margin-top:0}
-.field{margin:16px 0}
-.field label{display:block;color:#ccc;font-size:13px;margin-bottom:8px}
-.field input,.field select,.field textarea{width:100%;padding:13px;background:#090909;border:1px solid #444;color:white;border-radius:3px}
-.field textarea{min-height:85px;resize:vertical}
-.full{width:100%}
-.switch{color:var(--gold);cursor:pointer;text-decoration:underline}
-.message{color:var(--gold);margin:12px 0}
-.order{border:1px solid #383838;padding:16px;margin:12px 0;border-radius:4px}
-.order small{color:var(--muted)}
-.row{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
-.stat{background:#101010;padding:18px;border:1px solid #333}
-.stat strong{display:block;font-size:26px;color:var(--gold);margin-top:8px}
-.hidden{display:none!important}
-@media(max-width:750px){
- nav{gap:10px}nav a{font-size:11px}
- .grid,.gallery{grid-template-columns:1fr}
- header{padding:0 4%}
- .hero{padding:70px 7%;min-height:500px}
- section{padding:55px 6%}
- .gallery img{height:230px}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ABS DETAILING | Премиальный детейлинг</title>
+  <meta name="description" content="ABS DETAILING — детейлинг, полировка, керамика, химчистка и уход за автомобилями.">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header>
- <div class="logo">ABS DETAILING</div>
- <nav>
-  <a href="#" onclick="goHome()">Главная</a>
-  <a href="#services" onclick="goHome()">Услуги</a>
-  <a href="#prices" onclick="goHome()">Цены</a>
-  <button class="btn btn-outline" onclick="openAccount()" id="accountButton">Войти</button>
- </nav>
+<header class="header">
+  <a href="#" class="logo">ABS<span> DETAILING</span></a>
+  <nav>
+    <a href="#services">Услуги</a>
+    <a href="#about">О нас</a>
+    <a href="#contacts">Контакты</a>
+  </nav>
+  <a href="#booking" class="header-btn">Записаться</a>
 </header>
 
-<main id="home">
- <div class="hero">
-  <div class="hero-content">
-   <div class="eyebrow">PREMIUM AUTO CARE · АКТАУ</div>
-   <h1>Искусство идеального <span class="gold">блеска</span></h1>
-   <p>Профессиональный детейлинг, полировка и защита автомобиля. Возвращаем вашему автомобилю безупречный вид.</p>
-   <button class="btn" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">Выбрать услугу</button>
-  </div>
- </div>
+<main>
+  <section class="hero">
+    <div class="hero-content">
+      <p class="orange">PREMIUM CAR CARE</p>
+      <h1>ИСКУССТВО<br>ИДЕАЛЬНОГО<br><span>БЛЕСКА.</span></h1>
+      <p class="hero-description">
+        Профессиональный уход за автомобилем.
+        Детейлинг, полировка и защита кузова.
+      </p>
+      <a href="#services" class="main-btn">НАШИ УСЛУГИ ↗</a>
+    </div>
+    <div class="hero-overlay"></div>
+  </section>
 
- <section id="services">
-  <div class="section-title">
-   <div class="eyebrow">НАШИ УСЛУГИ</div>
-   <h2>Уход без <span class="gold">компромиссов</span></h2>
-   <p>Профессиональный подход к каждому автомобилю</p>
-  </div>
-  <div class="grid" id="serviceGrid"></div>
- </section>
+  <section id="services" class="section">
+    <p class="orange">ЧТО МЫ ДЕЛАЕМ</p>
+    <h2>НАШИ УСЛУГИ</h2>
 
- <section id="prices" class="about">
-  <div class="section-title">
-   <div class="eyebrow">СПЕЦИАЛЬНЫЕ ПРЕДЛОЖЕНИЯ</div>
-   <h2>Комплексные <span class="gold">пакеты</span></h2>
-  </div>
-  <div class="grid">
-   <div class="card">
-    <h3>COMBO 1</h3>
-    <p>Снятие 4 колёс, мойка арок и подкрылков, мойка двигателя, двухфазная мойка кузова.</p>
-    <div class="price">35 000 ₸</div>
-    <button class="btn" onclick="book('COMBO 1 — Комплексная мойка',35000)">Записаться</button>
-   </div>
-   <div class="card">
-    <h3>COMBO 2</h3>
-    <p>Всё из COMBO 1 плюс одноэтапная полировка кузова.</p>
-    <div class="price">50 000 ₸</div>
-    <button class="btn" onclick="book('COMBO 2 — Мойка и полировка',50000)">Записаться</button>
-   </div>
-   <div class="card">
-    <h3>INDIVIDUAL</h3>
-    <p>Подберём индивидуальный комплекс услуг для вашего автомобиля.</p>
-    <div class="price">По запросу</div>
-    <button class="btn" onclick="book('Индивидуальный комплекс',0)">Записаться</button>
-   </div>
-  </div>
- </section>
+    <div class="service-grid">
+      <article class="service-card">
+        <span>01</span>
+        <h3>Полировка кузова</h3>
+        <p>Удаление царапин, восстановление глубины цвета и блеска.</p>
+        <a href="#booking">Подробнее ↗</a>
+      </article>
 
- <section>
-  <div class="section-title">
-   <div class="eyebrow">НАШИ РАБОТЫ</div>
-   <h2>Результат говорит <span class="gold">сам за себя</span></h2>
-  </div>
-  <div class="gallery">
-   <img src="hero.png" alt="Детейлинг автомобиля">
-   <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=900" alt="Автомобиль">
-   <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=900" alt="Автомобиль">
-  </div>
- </section>
+      <article class="service-card">
+        <span>02</span>
+        <h3>Керамическое покрытие</h3>
+        <p>Защита лакокрасочного покрытия и гидрофобный эффект.</p>
+        <a href="#booking">Подробнее ↗</a>
+      </article>
 
- <section class="about">
-  <div class="section-title">
-   <div class="eyebrow">ABS DETAILING</div>
-   <h2>Ваш автомобиль заслуживает <span class="gold">лучшего</span></h2>
-   <p>Работаем ежедневно с 10:00 до 21:00 · Актау</p>
-  </div>
- </section>
+      <article class="service-card">
+        <span>03</span>
+        <h3>Химчистка салона</h3>
+        <p>Глубокая очистка и восстановление чистоты интерьера.</p>
+        <a href="#booking">Подробнее ↗</a>
+      </article>
+
+      <article class="service-card">
+        <span>04</span>
+        <h3>Детейлинг-мойка</h3>
+        <p>Бережная двухфазная мойка кузова и уход за деталями.</p>
+        <a href="#booking">Подробнее ↗</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="about" class="section about">
+    <p class="orange">ABS DETAILING</p>
+    <h2>КАЧЕСТВО В КАЖДОЙ ДЕТАЛИ.</h2>
+    <p>Мы уделяем внимание каждой поверхности автомобиля.
+    Наша цель — безупречный результат.</p>
+  </section>
+
+  <section id="booking" class="section booking">
+    <p class="orange">ВАШ АВТОМОБИЛЬ ЗАСЛУЖИВАЕТ ЛУЧШЕГО</p>
+    <h2>ЗАПИШИТЕСЬ К НАМ</h2>
+    <p>Скоро здесь появится полноценная онлайн-запись.</p>
+    <a href="#contacts" class="main-btn">СВЯЗАТЬСЯ С НАМИ</a>
+  </section>
 </main>
 
-<div id="authScreen" class="screen">
- <div class="panel">
-  <h2 id="authTitle">Создать аккаунт</h2>
-  <p style="color:#aaa">ABS DETAILING — личный кабинет</p>
-  <form id="authForm" onsubmit="submitAuth(event)">
-   <div class="field" id="nameField">
-    <label>Ваше имя</label>
-    <input id="authName" placeholder="Например, Алексей">
-   </div>
-   <div class="field">
-    <label>Email</label>
-    <input id="authEmail" type="email" required placeholder="example@mail.com">
-   </div>
-   <div class="field">
-    <label>Пароль</label>
-    <input id="authPassword" type="password" required minlength="6" placeholder="Минимум 6 символов">
-   </div>
-   <button class="btn full" id="authSubmit">Создать аккаунт</button>
-  </form>
-  <p id="authMessage" class="message"></p>
-  <p id="authSwitchText">Уже есть аккаунт? <span class="switch" onclick="toggleAuth()">Войти</span></p>
-  <p><span class="switch" onclick="goHome()">← Вернуться на сайт</span></p>
-  <p style="color:#777;font-size:12px">Демо-вход владельца: owner@abs.demo / abs12345</p>
- </div>
-</div>
+<footer id="contacts">
+  <a href="#" class="logo">ABS<span> DETAILING</span></a>
+  <p>© 2026 ABS DETAILING. Все права защищены.</p>
+  <p>Актау · 29а 3а</p>
+</footer>
 
-<div id="bookingScreen" class="screen">
- <div class="panel">
-  <h2>Оформить запись</h2>
-  <p class="gold" id="bookingService"></p>
-  <form onsubmit="submitBooking(event)">
-   <div class="field">
-    <label>Марка и модель автомобиля</label>
-    <input id="bookingCar" required placeholder="Например, Toyota Camry 80">
-   </div>
-   <div class="field">
-    <label>Дата</label>
-    <input id="bookingDate" type="date" required>
-   </div>
-   <div class="field">
-    <label>Время</label>
-    <select id="bookingTime" required>
-     <option value="">Выберите время</option>
-     <option>10:00</option><option>11:00</option><option>12:00</option>
-     <option>13:00</option><option>14:00</option><option>15:00</option>
-     <option>16:00</option><option>17:00</option><option>18:00</option>
-     <option>19:00</option><option>20:00</option>
-    </select>
-   </div>
-   <div class="field">
-    <label>Комментарий</label>
-    <textarea id="bookingNote" placeholder="Дополнительная информация"></textarea>
-   </div>
-   <button class="btn full">Подтвердить запись</button>
-  </form>
-  <p id="bookingMessage" class="message"></p>
-  <p><span class="switch" onclick="showDashboard()">← Назад в кабинет</span></p>
- </div>
-</div>
-
-<div id="dashboardScreen" class="screen">
- <div class="panel" style="max-width:900px">
-  <div class="row">
-   <div>
-    <div class="eyebrow">ЛИЧНЫЙ КАБИНЕТ</div>
-    <h2 id="dashTitle">Здравствуйте!</h2>
-   </div>
-   <button class="btn btn-outline" onclick="logout()">Выйти</button>
-  </div>
-  <div id="dashboardContent"></div>
- </div>
-</div>
-
-<footer>© 2026 ABS DETAILING · АКТАУ · PREMIUM AUTO CARE</footer>
-
-<script>
-const SERVICES = [
- {name:'Полировка кузова',price:49990,desc:'Восстановление блеска и удаление мелких дефектов.'},
- {name:'Керамическое покрытие',price:64990,desc:'Защита кузова и глубокий блеск.'},
- {name:'Химчистка салона',price:30000,desc:'Глубокая очистка интерьера автомобиля.'},
- {name:'Детейлинг-мойка',price:12000,desc:'Бережная профессиональная мойка.'},
- {name:'Мойка двигателя',price:10000,desc:'Аккуратная очистка подкапотного пространства.'},
- {name:'Комплексный уход',price:0,desc:'Индивидуальный уход за автомобилем.'}
-];
-
-let currentUser = null;
-let authMode = 'register';
-let selectedService = null;
-let afterAuth = '';
-
-function getUsers(){return JSON.parse(localStorage.getItem('abs_users')||'[]')}
-function getOrders(){return JSON.parse(localStorage.getItem('abs_orders')||'[]')}
-function saveUsers(v){localStorage.setItem('abs_users',JSON.stringify(v))}
-function saveOrders(v){localStorage.setItem('abs_orders',JSON.stringify(v))}
-
-function showScreen(id){
- document.getElementById('home').style.display='none';
- document.querySelectorAll('.screen').forEach(x=>x.style.display='none');
- document.getElementById(id).style.display='block';
- window.scrollTo(0,0);
-}
-function goHome(){
- document.querySelectorAll('.screen').forEach(x=>x.style.display='none');
- document.getElementById('home').style.display='block';
- window.scrollTo(0,0);
-}
-function openAccount(){
- if(currentUser) showDashboard();
- else openAuth('login');
-}
-function openAuth(mode){
- authMode=mode;
- updateAuthScreen();
- showScreen('authScreen');
-}
-function updateAuthScreen(){
- const register=authMode==='register';
- document.getElementById('authTitle').textContent=register?'Создать аккаунт':'Войти в аккаунт';
- document.getElementById('authSubmit').textContent=register?'Создать аккаунт':'Войти';
- document.getElementById('nameField').classList.toggle('hidden',!register);
- document.getElementById('authName').required=register;
- document.getElementById('authSwitchText').innerHTML=register
- ? 'Уже есть аккаунт? <span class="switch" onclick="toggleAuth()">Войти</span>'
- : 'Нет аккаунта? <span class="switch" onclick="toggleAuth()">Зарегистрироваться</span>';
- document.getElementById('authMessage').textContent='';
-}
-function toggleAuth(){
- authMode=authMode==='register'?'login':'register';
- updateAuthScreen();
-}
-function submitAuth(e){
- e.preventDefault();
- const email=document.getElementById('authEmail').value.trim().toLowerCase();
- const password=document.getElementById('authPassword').value;
- const users=getUsers();
-
- if(email==='owner@abs.demo' && password==='abs12345'){
-  currentUser={name:'Владелец ABS',email,role:'owner'};
-  localStorage.setItem('abs_session',JSON.stringify(currentUser));
-  afterLogin();
-  return;
- }
- if(authMode==='register'){
-  const name=document.getElementById('authName').value.trim();
-  if(!name){document.getElementById('authMessage').textContent='Введите имя';return}
-  if(users.some(u=>u.email===email)){
-   document.getElementById('authMessage').textContent='Этот email уже зарегистрирован. Войдите в аккаунт.';
-   return;
-  }
-  const user={name,email,password,role:'client'};
-  users.push(user);
-  saveUsers(users);
-  currentUser={name,email,role:'client'};
-  localStorage.setItem('abs_session',JSON.stringify(currentUser));
-  afterLogin();
- }else{
-  const user=users.find(u=>u.email===email&&u.password===password);
-  if(!user){
-   document.getElementById('authMessage').textContent='Неверный email или пароль';
-   return;
-  }
-  currentUser={name:user.name,email:user.email,role:user.role};
-  localStorage.setItem('abs_session',JSON.stringify(currentUser));
-  afterLogin();
- }
-}
-function afterLogin(){
- updateHeader();
- if(afterAuth==='booking'&&selectedService){
-  afterAuth='';
-  openBooking();
- }else showDashboard();
-}
-function updateHeader(){
- document.getElementById('accountButton').textContent=currentUser?'Мой кабинет':'Войти';
-}
-function book(name,price){
- selectedService={name,price};
- localStorage.setItem('abs_selected_service',JSON.stringify(selectedService));
- if(!currentUser){
-  afterAuth='booking';
-  openAuth('register');
- }else if(currentUser.role==='client'){
-  openBooking();
- }else{
-  showDashboard();
- }
-}
-function openBooking(){
- if(!currentUser){afterAuth='booking';openAuth('login');return}
- document.getElementById('bookingService').textContent=
- selectedService.name+' · '+(selectedService.price?selectedService.price.toLocaleString('ru-RU')+' ₸':'Цена по согласованию');
- document.getElementById('bookingDate').min=new Date().toISOString().split('T')[0];
- document.getElementById('bookingMessage').textContent='';
- showScreen('bookingScreen');
-}
-function submitBooking(e){
- e.preventDefault();
- if(!currentUser){afterAuth='booking';openAuth('login');return}
- const orders=getOrders();
- const order={
-  id:Date.now(),
-  name:currentUser.name,
-  email:currentUser.email,
-  service:selectedService.name,
-  price:selectedService.price,
-  car:document.getElementById('bookingCar').value.trim(),
-  date:document.getElementById('bookingDate').value,
-  time:document.getElementById('bookingTime').value,
-  note:document.getElementById('bookingNote').value.trim(),
-  status:'Новая заявка'
- };
- orders.push(order);
- saveOrders(orders);
- localStorage.removeItem('abs_selected_service');
- selectedService=null;
- showDashboard();
-}
-function showDashboard(){
- if(!currentUser){openAuth('login');return}
- showScreen('dashboardScreen');
- document.getElementById('dashTitle').textContent='Здравствуйте, '+currentUser.name+'!';
- const content=document.getElementById('dashboardContent');
- const orders=getOrders();
- if(currentUser.role==='owner'){
-  const total=orders.reduce((s,o)=>s+(Number(o.price)||0),0);
-  content.innerHTML=`
-   <h3 class="gold">Панель владельца</h3>
-   <div class="grid">
-    <div class="stat">Всего заявок<strong>${orders.length}</strong></div>
-    <div class="stat">Клиентов<strong>${getUsers().length}</strong></div>
-    <div class="stat">Сумма заявок<strong>${total.toLocaleString('ru-RU')} ₸</strong></div>
-   </div>
-   <h3>Заявки клиентов</h3>
-   <div id="ownerOrders"></div>`;
-  const list=document.getElementById('ownerOrders');
-  if(!orders.length)list.innerHTML='<p style="color:#aaa">Пока заявок нет.</p>';
-  else list.innerHTML=orders.slice().reverse().map(o=>`
-   <div class="order">
-    <b>${escapeHTML(o.service)}</b>
-    <p>${escapeHTML(o.name)} · ${escapeHTML(o.email)}</p>
-    <p>Автомобиль: ${escapeHTML(o.car)}</p>
-    <p>Дата: ${escapeHTML(o.date)} · ${escapeHTML(o.time)}</p>
-    <p>${o.price?Number(o.price).toLocaleString('ru-RU')+' ₸':'Цена по согласованию'}</p>
-    <small>${escapeHTML(o.status)}</small>
-   </div>`).join('');
- }else{
-  const mine=orders.filter(o=>o.email===currentUser.email);
-  content.innerHTML=`
-   <h3 class="gold">Мои записи</h3>
-   <button class="btn" onclick="goHome()">Выбрать услугу</button>
-   <div style="margin-top:25px">${mine.length?mine.slice().reverse().map(o=>`
-    <div class="order">
-     <b>${escapeHTML(o.service)}</b>
-     <p>Автомобиль: ${escapeHTML(o.car)}</p>
-     <p>Дата: ${escapeHTML(o.date)} · ${escapeHTML(o.time)}</p>
-     <p>${o.price?Number(o.price).toLocaleString('ru-RU')+' ₸':'Цена по согласованию'}</p>
-     <small>Статус: ${escapeHTML(o.status)}</small>
-    </div>`).join(''):'<p style="color:#aaa">У вас пока нет записей.</p>'}</div>`;
- }
-}
-function escapeHTML(value){
- return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
-function logout(){
- currentUser=null;
- localStorage.removeItem('abs_session');
- selectedService=null;
- afterAuth='';
- updateHeader();
- goHome();
-}
-function renderServices(){
- document.getElementById('serviceGrid').innerHTML=SERVICES.map((s,i)=>`
-  <div class="card">
-   <h3>${s.name}</h3>
-   <p>${s.desc}</p>
-   <div class="price">${s.price?s.price.toLocaleString('ru-RU')+' ₸':'По запросу'}</div>
-   <button class="btn" onclick="book('${s.name.replace(/'/g,"\\'")}',${s.price})">Записаться</button>
-  </div>`).join('');
-}
-function restoreSession(){
- try{
-  const saved=JSON.parse(localStorage.getItem('abs_session')||'null');
-  if(saved&&saved.email&&saved.role)currentUser=saved;
- }catch(e){currentUser=null}
- updateHeader();
-}
-renderServices();
-restoreSession();
-</script>
+<script src="script.js"></script>
 </body>
 </html>
