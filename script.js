@@ -1,214 +1,197 @@
 const services = [
   {
-    id: "cleaning",
+    name: "ПОЛИРОВКА",
     number: "01",
-    name: "Химчистка",
-    description: "Глубокая очистка салона автомобиля.",
-    groups: [
-      {
-        title: "Стоимость химчистки",
-        prices: [
-          ["Легковой автомобиль", "60 000 ₸"],
-          ["Кроссовер", "70 000 ₸"],
-          ["Внедорожник", "80 000 ₸"],
-          ["Минивэн", "90 000 ₸"]
-        ]
-      }
-    ]
-  },
-  {
-    id: "polishing",
-    number: "02",
-    name: "Полировка кузова",
-    description: "Восстановление блеска и внешнего вида кузова.",
-    groups: [
-      {
-        title: "Стоимость полировки",
-        prices: [
-          ["Легковой автомобиль", "60 000 ₸"],
-          ["Кроссовер", "70 000 ₸"],
-          ["Джип", "80 000 ₸"]
-        ]
-      }
-    ]
-  },
-  {
-    id: "ceramic",
-    number: "03",
-    name: "Керамическое покрытие",
-    description: "Защита кузова и глубокий блеск.",
-    groups: [
-      {
-        title: "Варианты покрытия",
-        prices: [
-          ["1 слой", "40 000 ₸"],
-          ["2 слоя", "60 000 ₸"]
-        ]
-      }
-    ]
-  },
-  {
-    id: "atelier",
-    number: "04",
-    name: "Автоателье",
-    description: "Индивидуальный пошив автомобильных чехлов.",
-    groups: [
-      {
-        title: "Чехлы из велюра",
-        prices: [
-          ["5 мест", "70 000 ₸"],
-          ["7 мест", "100 000 ₸"],
-          ["9 мест", "130 000 ₸"]
-        ]
-      },
-      {
-        title: "Чехлы из кожи",
-        prices: [
-          ["5 мест", "150 000 ₸"],
-          ["7 мест", "180 000 ₸"],
-          ["9 мест", "220 000 ₸"]
-        ]
-      }
-    ]
-  },
-  {
-    id: "sound",
-    number: "05",
-    name: "Шумоизоляция",
-    description: "Комфорт и тишина в салоне автомобиля.",
-    groups: [
-      {
-        title: "Пакеты шумоизоляции",
-        prices: [
-          ["STANDARD — материал IMAT", "220 000 ₸"],
-          ["LUXURY — материал Тишина", "320 000 ₸"],
-          ["PREMIUM — материал Комфорт", "450 000 ₸"]
-        ]
-      }
-    ]
-  },
-  {
-    id: "ppf",
-    number: "06",
-    name: "Бронеплёнка кузова",
-    description: "Защита лакокрасочного покрытия автомобиля.",
-    groups: [
-      {
-        title: "Легковые автомобили",
-        prices: [
-          ["STANDARD", "250 000 ₸"],
-          ["LUXURY", "350 000 ₸"],
-          ["PREMIUM", "900 000 ₸"]
-        ]
-      },
-      {
-        title: "Внедорожники",
-        prices: [
-          ["STANDARD", "300 000 ₸"],
-          ["LUXURY", "400 000 ₸"],
-          ["PREMIUM", "1 100 000 ₸"]
-        ]
-      }
+    subtitle: "Кузовтың мінсіз жылтыры",
+    description: "Автокөлік кузовындағы ұсақ сызаттарды, күңгірттікті және бояу бетіндегі ақауларды азайтуға арналған кәсіби полировка.",
+    options: [
+      "1 кезеңді полировка",
+      "2 кезеңді полировка",
+      "3 кезеңді полировка"
     ],
-    note: "Стоимость пакетов зависит от объёма и сложности выполняемых работ, а не только от стоимости материала."
+    benefits: [
+      "Кузовтың жылтыры артады",
+      "Ұсақ сызаттар азаяды",
+      "Автокөліктің сыртқы көрінісі жақсарады"
+    ],
+    price: "Бағасы көлік жағдайына байланысты"
   },
   {
-    id: "interior-film",
-    number: "07",
-    name: "Плёнка для салона",
-    description: "Защита элементов интерьера от царапин и износа.",
-    groups: [
-      {
-        title: "Виды плёнки",
-        prices: [
-          ["Прозрачная плёнка — 1 деталь", "2 500 ₸"],
-          ["Чёрная текстурная — 1 деталь", "3 500 ₸"]
-        ]
-      }
-    ]
+    name: "КЕРАМИКА",
+    number: "02",
+    subtitle: "Ұзақ мерзімді қорғаныс",
+    description: "Кузовқа арнайы керамикалық қорғаныс қабатын жағу.",
+    options: [
+      "Керамикалық қорғаныс",
+      "Гидрофобты әсер",
+      "Жылтырды күшейту"
+    ],
+    benefits: [
+      "Су тамшылары беттен оңай ағады",
+      "Кузовты жуу жеңілдейді",
+      "Бояу бетінің жылтыры сақталады"
+    ],
+    price: "Бағасы таңдалған материалға байланысты"
+  },
+  {
+    name: "БРОНЕПЛЁНКА PPF",
+    number: "03",
+    subtitle: "Кузовты қорғау",
+    description: "Автокөлік кузовына мөлдір қорғаныс пленкасын орнату.",
+    options: [
+      "Капот",
+      "Алдыңғы бампер",
+      "Алдыңғы қанаттар",
+      "Фаралар",
+      "Есіктер",
+      "Толық кузов"
+    ],
+    benefits: [
+      "Ұсақ тас іздерінен қорғауға көмектеседі",
+      "Бояу қабатын сақтауға көмектеседі",
+      "Кузовтың бастапқы көрінісін сақтайды"
+    ],
+    price: "Бағасы пленка көлеміне байланысты"
+  },
+  {
+    name: "ТОНИРОВКА",
+    number: "04",
+    subtitle: "Стиль және жайлылық",
+    description: "Артқы бүйір әйнектер мен артқы әйнекке тонировка пленкасын мұқият орнату.",
+    options: [
+      "Артқы бүйір әйнектер",
+      "Артқы әйнек",
+      "Орнату жұмыстары"
+    ],
+    benefits: [
+      "Салондағы күн сәулесін азайтады",
+      "Жеке кеңістікті сақтауға көмектеседі",
+      "Автокөліктің сыртқы көрінісін өзгертеді"
+    ],
+    price: "15 000 ₸ — тек артқы әйнектерге"
+  },
+  {
+    name: "ХИМЧИСТКА",
+    number: "05",
+    subtitle: "Таза салон — жаңа әсер",
+    description: "Автокөлік салонын арнайы құралдармен және кәсіби жабдықтармен терең тазалау.",
+    options: [
+      "Орындықтарды тазалау",
+      "Еден мен кілемдерді тазалау",
+      "Салонды толық химчистка жасау"
+    ],
+    benefits: [
+      "Кір мен дақтарды кетіруге көмектеседі",
+      "Салонның тазалығын қалпына келтіреді",
+      "Жағымсыз иістерді азайтуға көмектеседі"
+    ],
+    price: "Бағасы салон жағдайына байланысты"
+  },
+  {
+    name: "ШУМОИЗОЛЯЦИЯ",
+    number: "06",
+    subtitle: "Салондағы тыныштық",
+    description: "Автокөліктің белгілі бір бөліктеріне арнайы дыбыс оқшаулағыш материалдар орнату.",
+    options: [
+      "Есіктер",
+      "Еден",
+      "Дөңгелек аркалары",
+      "Толық салон"
+    ],
+    benefits: [
+      "Жолдағы шуды азайтуға көмектеседі",
+      "Салондағы жайлылықты арттырады",
+      "Музыка дыбысының сапасын жақсартуға көмектеседі"
+    ],
+    price: "Бағасы таңдалған аймаққа байланысты"
   }
 ];
 
 const grid = document.getElementById("servicesGrid");
 const modal = document.getElementById("serviceModal");
 const details = document.getElementById("serviceDetails");
-const closeButton = document.getElementById("closeModal");
+const closeModal = document.getElementById("closeModal");
 
-// Создание карточек услуг
-services.forEach(service => {
-  const card = document.createElement("article");
+function renderServices() {
+  grid.innerHTML = services.map((service, index) => `
+    <article class="service-card" data-index="${index}">
+      <div class="service-card-top">
+        <span class="service-number">${service.number}</span>
+        <span class="service-arrow">↗</span>
+      </div>
+      <div>
+        <p class="service-small">${service.subtitle}</p>
+        <h3>${service.name}</h3>
+        <span class="service-more">ПОДРОБНЕЕ ОБ УСЛУГЕ ↗</span>
+      </div>
+    </article>
+  `).join("");
 
-  card.className = "service-card";
-  card.tabIndex = 0;
-  card.setAttribute("role", "button");
-
-  card.innerHTML = `
-    <span class="service-number">${service.number}</span>
-    <h3>${service.name}</h3>
-    <p>${service.description}</p>
-    <span class="service-link">ПОДРОБНЕЕ ↗</span>
-  `;
-
-  card.addEventListener("click", () => openService(service.id));
-
-  card.addEventListener("keydown", event => {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      openService(service.id);
-    }
+  document.querySelectorAll(".service-card").forEach(card => {
+    card.addEventListener("click", () => {
+      openService(Number(card.dataset.index));
+    });
   });
+}
 
-  grid.appendChild(card);
-});
-
-// Открытие услуги
-function openService(id) {
-  const service = services.find(item => item.id === id);
-
-  if (!service) return;
+function openService(index) {
+  const service = services[index];
 
   details.innerHTML = `
     <p class="eyebrow">ABS DETAILING / ${service.number}</p>
-    <h2>${service.name}</h2>
-    <p class="modal-note">${service.description}</p>
+    <h2>${service.name}<span>.</span></h2>
+    <p class="modal-subtitle">${service.subtitle}</p>
 
-    ${service.groups.map(group => `
-      <h3>${group.title}</h3>
-      <ul class="price-list">
-        ${group.prices.map(price => `
-          <li>
-            <span>${price[0]}</span>
-            <strong>${price[1]}</strong>
-          </li>
-        `).join("")}
-      </ul>
-    `).join("")}
+    <div class="detail-block">
+      <h3>ОБ УСЛУГЕ</h3>
+      <p>${service.description}</p>
+    </div>
 
-    ${service.note ? `
-      <p class="modal-note">${service.note}</p>
-    ` : ""}
+    <div class="detail-block">
+      <h3>ЧТО ВХОДИТ</h3>
+      <ul>${service.options.map(item => `<li>${item}</li>`).join("")}</ul>
+    </div>
+
+    <div class="detail-block">
+      <h3>ПРЕИМУЩЕСТВА</h3>
+      <ul>${service.benefits.map(item => `<li>${item}</li>`).join("")}</ul>
+    </div>
+
+    <div class="detail-price">
+      <p>СТОИМОСТЬ</p>
+      <strong>${service.price}</strong>
+    </div>
+
+    <a href="#contacts" class="main-btn modal-book">УЗНАТЬ ПОДРОБНОСТИ ↗</a>
   `;
 
   modal.classList.add("active");
-  document.body.style.overflow = "hidden";
+  document.body.classList.add("modal-open");
 }
 
-// Закрытие окна
-function closeService() {
+function hideModal() {
   modal.classList.remove("active");
-  document.body.style.overflow = "";
+  document.body.classList.remove("modal-open");
 }
 
-closeButton.addEventListener("click", closeService);
+closeModal.addEventListener("click", hideModal);
 
 modal.addEventListener("click", event => {
-  if (event.target === modal) {
-    closeService();
-  }
+  if (event.target === modal) hideModal();
 });
 
 document.addEventListener("keydown", event => {
-  if (event.key === "Escape") {
-    closeService();
-  }
+  if (event.key === "Escape") hideModal();
 });
+
+details.addEventListener("click", event => {
+  if (event.target.closest(".modal-book")) hideModal();
+});
+
+renderServices();
+
+const footerText = document.querySelector("footer p");
+if (footerText) {
+  footerText.textContent =
+    `© ${new Date().getFullYear()} ABS DETAILING. Все права защищены.`;
+}
